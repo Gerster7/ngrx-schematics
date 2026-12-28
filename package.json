@@ -10,6 +10,9 @@
 		"state"
 	],
 	"license": "MIT",
+	"engines": {
+		"node": ">=18.13.0"
+	},
 	"main": "dist/collection.json",
 	"schematics": "./dist/collection.json",
 	"files": [

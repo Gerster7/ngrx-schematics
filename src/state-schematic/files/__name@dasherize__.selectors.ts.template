@@ -20,7 +20,7 @@ export const select<%= classify(name) %>Entities = createSelector(
 );
 
 // Lookup rápido por id
-export const select<%= classify(name) %>ById = (id: string) =>
+export const select<%= classify(name) %>ById = (id: string | number) =>
   createSelector(select<%= classify(name) %>Entities, (entities) => entities[id]);
 
 // Estado de carga

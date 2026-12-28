@@ -107,7 +107,7 @@ describe('state schematic', () => {
 			});
 		}
 
-		for (const name of ['state', 'adapter']) {
+		for (const name of ['state', 'adapter', 'type']) {
 			it(`rechaza "${name}" porque choca con el código generado`, async () => {
 				await assert.rejects(generate({ name }), /choca con identificadores/);
 			});
@@ -129,6 +129,14 @@ describe('state schematic', () => {
 		});
 	});
 
+	it('genera imports en el mismo directorio (./) cuando el estado coincide con la carpeta de servicios', async () => {
+		const tree = await generate({ name: 'deposito', path: 'src/app/core/services' });
+		const actions = tree.readContent('/src/app/core/services/deposito/deposito.actions.ts');
+		const effects = tree.readContent('/src/app/core/services/deposito/deposito.effects.ts');
+		assert.match(actions, /from '\.\/deposito\.model'/);
+		assert.match(effects, /from '\.\/deposito\.service'/);
+	});
+
 	describe('el código generado compila contra NgRx', () => {
 		const tmpRoot = join(repoRoot, '.tmp');
 		mkdirSync(tmpRoot, { recursive: true });
@@ -143,7 +151,7 @@ describe('state schematic', () => {
 			{ name: 'Cliente', path: 'src/app/features/ventas/state' },
 			{ name: 'linea-factura', path: './src/app/features/facturacion/' },
 			{ name: 'remito', path: 'src\\app\\features\\logistica' },
-			{ name: 'deposito', path: 'src/app/core/services/deposito' },
+			{ name: 'deposito', path: 'src/app/core/services' },
 		];
 
 		it(cases.map((c) => c.name).join(', '), async () => {

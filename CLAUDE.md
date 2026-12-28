@@ -25,7 +25,7 @@ npm run build && node --test --test-name-pattern "compila" "test/**/*.test.mjs" 
 - `package.json` (`schematics`/`main`) apunta a `dist/collection.json`: sin build no hay nada consumible.
 - `src/collection.json` registra el schematic → factory `stateSchematic` en `src/state-schematic/index.ts`.
 - La factory valida `name`/`path`, calcula el directorio destino (`<path>/<dasherize(name)>`, siempre dentro del workspace) y la ruta relativa al directorio de servicios (`serviceImportDir`), y aplica `applyTemplates({ ...options, ...strings, serviceImportDir })` sobre `files/`. `applyTemplates` resuelve `__name@dasherize__` en los nombres de archivo y quita el sufijo `.template`.
-- Validación en dos capas: el formato de `name` vive en `schema.json` (`pattern`, así el `x-prompt` re-pregunta); palabras reservadas, nombres que chocan con identificadores de los templates (`state`, `adapter`) y `path` fuera del workspace se validan en la factory con `SchematicsException`.
+- Validación en dos capas: el formato de `name` vive en `schema.json` (`pattern`, así el `x-prompt` re-pregunta); palabras reservadas, nombres que chocan con identificadores de los templates o de NgRx (`state`, `adapter`, `type`) y `path` fuera del workspace se validan en la factory con `SchematicsException`.
 - `schema.json` y `schema.ts` se mantienen sincronizados a mano: una opción nueva va en ambos.
 - Los `*.ts.template` quedan fuera de `tsc` (`include: ["src"]` + `exclude` de `files/`) y se copian tal cual con `copyfiles`. Si se agrega otro schematic, sumar su carpeta `files/` al script de copia y al `exclude`.
 - `.gitattributes` fuerza LF: los templates se copian byte a byte a los proyectos consumidores.

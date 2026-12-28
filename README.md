@@ -28,15 +28,15 @@ El effect generado llama a `get<Nombre>()` y carga en el store el array que vien
 Registrá el schematic en tu proyecto para poder usarlo con el alias corto `state`:
 
 ```bash
-ng config cli.schematicCollections '["ngrx-schematic"]'
+ng config cli.schematicCollections '["ngrx-schematic", "@schematics/angular"]'
 ```
 
-Esto agrega la siguiente línea en tu `angular.json`:
+Esto agrega la siguiente línea en tu `angular.json` (incluyendo `@schematics/angular` para no perder los schematics nativos como `component` o `service`):
 
 ```json
 {
   "cli": {
-    "schematicCollections": ["ngrx-schematic"]
+    "schematicCollections": ["ngrx-schematic", "@schematics/angular"]
   }
 }
 ```
@@ -64,7 +64,7 @@ ng generate state
 
 | Opción | Tipo     | Default              | Descripción |
 |--------|----------|----------------------|-------------|
-| `name` | `string` | *(obligatorio)*      | Nombre del estado (ej: `producto`, `orden-compra`, `detalleFactura`). Empieza con letra; solo letras, números y `-` o `_` entre palabras. No acepta palabras reservadas de JavaScript ni `state`/`adapter`. |
+| `name` | `string` | *(obligatorio)*      | Nombre del estado (ej: `producto`, `orden-compra`, `detalleFactura`). Empieza con letra; solo letras, números y `-` o `_` entre palabras. No acepta palabras reservadas de JavaScript ni `state`/`adapter`/`type`. |
 | `path` | `string` | `src/app/core/state` | Carpeta destino, relativa a la raíz del workspace. No puede apuntar fuera de él. |
 
 ## Archivos generados

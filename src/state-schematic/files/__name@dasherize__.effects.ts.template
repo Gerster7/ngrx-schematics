@@ -16,7 +16,7 @@ export const load<%= classify(name) %>$ = createEffect(
           catchError((err) =>
             of(
               <%= classify(name) %>Actions.load<%= classify(name) %>Failure({
-                error: err.message ?? 'Error desconocido',
+                error: err?.message ?? 'Error desconocido',
               })
             )
           )

@@ -24,8 +24,8 @@ const RESERVED_WORDS = new Set([
 	'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with', 'yield',
 ]);
 
-// Identificadores que los templates ya usan en el mismo scope que el nombre camelizado.
-const TEMPLATE_IDENTIFIERS = new Set(['state', 'adapter']);
+// Identificadores que chocan con el código generado o propiedades reservadas de NgRx (`type` en props()).
+const TEMPLATE_IDENTIFIERS = new Set(['state', 'adapter', 'type']);
 
 function validateName(name: string): void {
 	const identifier = strings.camelize(name);
