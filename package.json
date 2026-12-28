@@ -1,6 +1,6 @@
 {
 	"name": "ngrx-schematic",
-	"version": "1.4.0",
+	"version": "1.4.1",
 	"description": "Schematic para generar estados NgRx (actions, reducer, selectors, effects) en Angular",
 	"keywords": [
 		"angular",
